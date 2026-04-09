@@ -1,8 +1,12 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import threading
+from urllib.parse import urlencode
 from urllib.parse import parse_qs, urlparse
+import webbrowser
 
 from qobuz_dl_albums.models import CallbackResult
+
+AUTH_BASE_URL = "https://www.qobuz.com/signin/oauth"
 
 
 def parse_callback_query(path: str) -> CallbackResult:
@@ -39,3 +43,12 @@ def wait_for_callback(host: str, port: int, timeout: float) -> CallbackResult:
         server.server_close()
 
     return result["callback"]
+
+
+def build_authorization_url(app_id: str, redirect_url: str) -> str:
+    return f"{AUTH_BASE_URL}?{urlencode({'ext_app_id': app_id, 'redirect_url': redirect_url})}"
+
+
+def open_authorization_page(url: str) -> str | None:
+    opened = webbrowser.open(url, new=1, autoraise=True)
+    return None if opened else url
