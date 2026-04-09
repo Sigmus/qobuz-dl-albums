@@ -6,6 +6,9 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
 
+[project.scripts]
+qobuz-dl-albums = "qobuz_dl_albums.cli:main"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
